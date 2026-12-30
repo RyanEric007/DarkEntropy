@@ -1,0 +1,5 @@
+@media(max-width:760px){main{display:flex;flex-direction:column;padding:28px 0}aside{display:contents}figure{width:132px;margin:6px}.skills{order:3}.row{gap:4px}nav{gap:12px}header{gap:10px}.intro{font-size:16px}.actions{gap:12px}.tag{margin-bottom:14px}}
+@media(max-width:760px){#net{opacity:.32}nav{font-size:12px;gap:10px}#fx{padding:5px}}
+@media(max-width:530px){article .row{grid-template-columns:1fr}}
+@media(max-width:760px){main>div{min-width:0}.actions{gap:12px}header nav{gap:12px}.role{font-size:13px}article .row{gap:5px}#terminal{margin-top:24px}main{padding:28px 0}}
+@media(max-width:530px){article .row{grid-template-columns:1fr}.row small{justify-self:end}.prompt label{font-size:11px}}

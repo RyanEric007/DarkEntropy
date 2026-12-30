@@ -1,0 +1,14 @@
+# Ryan Johanides | DarkEntropy
+
+> Southern California IT professional and Information Systems student focused on systems administration, network engineering and cybersecurity.
+
+## Portfolio
+- [Experience](https://darkentropy.org/#experience) — IT support, operations and data integration.
+- [Projects](https://darkentropy.org/#projects) — Raspberry Pi hosting, shell automation, AWS and embedded systems.
+- [Education](https://darkentropy.org/#education) — B.S. in Information Systems expected June 2027 and A.S. in Business Management.
+
+- [Deployment runbook](https://github.com/RyanEric007/DarkEntropy) — Hosting, release checks and recovery.
+
+## Profiles
+- [GitHub](https://github.com/RyanEric007)
+- [LinkedIn](https://www.linkedin.com/in/johanides/)
