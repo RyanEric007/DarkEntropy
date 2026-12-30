@@ -46,15 +46,17 @@ The examples use a disposable directory and example port. They omit production i
 
 ## Release a version
 
-1. Create a new numbered directory under `www/ver/`. Keep the previous release intact. Put only public web files in the new directory.
+Deployment folders use sequential integers. Website release `9.3` was deployed in folder `4`, so `www/current` points to `ver/4`. The next deployment in this example uses `5`. Pass the folder number to `toggle.sh`. Keep existing folders in place so the active link and rollback record stay valid.
+
+1. Choose the next unused number and create its directory under `www/ver/` (for example, `www/ver/5/`). Keep the previous release intact. Put only public web files in the new directory.
 2. Copy HTML, stylesheets, scripts, images, icons and metadata together. Include hidden public files such as `.well-known/security.txt`. Update cache keys for changed assets.
 3. Verify the release checksum manifest against the staged files. Back up the current site and Nginx configuration before switching.
-4. From the deployed site's `www/ver/` directory, run the existing manager. Example for the v8 release:
+4. From the deployed site's `www/ver/` directory, check the active version and available folders. Run the last command only after staging and verifying folder `5`. Substitute your actual folder number for later deployments.
 
    ```bash
    bash toggle.sh status
    bash toggle.sh list
-   bash toggle.sh 8
+   bash toggle.sh 5
    ```
 
 5. Confirm Nginx returns HTTP 200 and the response body matches the selected index. Compare each local asset against its release copy too. The manager checks the index. The deployment wrapper checks the other files.
