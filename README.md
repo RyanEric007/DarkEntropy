@@ -10,7 +10,7 @@ I host my portfolio on a Raspberry Pi running Ubuntu Server and CasaOS. This rep
 
 ## Explore the site
 
-- **[Portfolio terminal](js/terminal.js)** — Type `help` on the [live page](https://darkentropy.org/#terminal) to explore the projects. Commands run entirely in the browser.
+- **[Portfolio terminal](js/terminal.js)** — Select the DarkEntropy logo on the [live page](https://darkentropy.org/) to open the terminal. Try `help`, `github` or `cat GitHub/DarkEntropy` for the architecture map. Use `clear` to reset the display and `quit` to close.
 - **[Motion controls](js/preferences.js)** — The network animation and portrait scan respect reduced-motion preferences.
 - **[Site source](index.html)** — HTML, [CSS](css/), [JavaScript](js/) and [assets](assets/) are ready to serve without a build step.
 
@@ -30,7 +30,7 @@ flowchart TD
     F --> G[Active release]
 ```
 
-Cloudflare redirects the www hostname to the root domain, preserving the path and query string. An existing tunnel connector runs in host network mode. Its origin is the loopback port published by Docker. Administration uses a separate SSH connection over Tailscale. The portfolio terminal only navigates the page in the browser.
+Cloudflare redirects the www hostname to the root domain, preserving the path and query string. An existing tunnel connector runs in host network mode. Its origin is the loopback port published by Docker. Administration uses a separate SSH connection over Tailscale. The portfolio terminal runs in the browser and reads a fixed list of public files. It does not execute server commands.
 
 ## Files and responsibilities
 

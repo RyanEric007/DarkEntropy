@@ -5,7 +5,7 @@
 <title>Ryan Johanides | Information Systems · DarkEntropy</title>
 <meta name="description" content="Ryan Johanides, Southern California IT professional working with Linux, network infrastructure, automation and cybersecurity.">
 <meta name="theme-color" content="#07121e">
-<meta name="release" content="8.1">
+<meta name="release" content="9.3">
 <link rel="canonical" href="https://darkentropy.org/">
 <link rel="icon" href="assets/icons/favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -17,23 +17,25 @@
 <meta property="og:image" content="https://darkentropy.org/assets/images/og-image.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ryan Johanides","url":"https://darkentropy.org/","image":"https://darkentropy.org/assets/images/profile.webp","sameAs":["https://github.com/RyanEric007","https://www.linkedin.com/in/johanides/"]}</script>
-<link rel="stylesheet" href="css/variables.css?v=8">
-<link rel="stylesheet" href="css/styles.css?v=8.1">
-<link rel="stylesheet" href="css/animations.css?v=8">
-<link rel="stylesheet" href="css/responsive.css?v=8">
-<link rel="stylesheet" href="css/print.css?v=8">
-<script defer src="js/preferences.js?v=8"></script>
+<link rel="stylesheet" href="css/variables.css?v=9.3">
+<link rel="stylesheet" href="css/styles.css?v=9.3">
+<link rel="stylesheet" href="css/animations.css?v=9.3">
+<link rel="stylesheet" href="css/responsive.css?v=9.3">
+<link rel="stylesheet" href="css/print.css?v=9.3">
+<script defer src="js/preferences.js?v=9.3"></script>
 
-<script defer src="js/terminal.js?v=8"></script>
-<script defer src="js/laser.js?v=8"></script>
-<script defer src="js/network.js?v=8"></script>
+<script defer src="js/terminal.js?v=9.3"></script>
+<script defer src="js/laser.js?v=9.3"></script>
+<script defer src="js/network.js?v=9.3"></script>
 </head>
 <body><a class="skip" href="#about">Skip to résumé</a><canvas id="net" aria-hidden="true"></canvas>
-<header id="top"><strong><span>&gt;_</span> DarkEntropy<span>.org</span></strong><nav><a href="#terminal">Terminal</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><button hidden id="fx" type="button">Pause FX</button></nav></header>
+<header id="top"><strong><button id="unlock" aria-label="Open portfolio terminal" aria-haspopup="dialog"><span>&gt;_</span> DarkEntropy<span>.org</span></button></strong><nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><button hidden id="fx" type="button">Pause FX</button></nav></header>
 <main id="about">
 <aside>
-<figure><img width="1024" height="1024" src="assets/images/profile.webp" alt="Ryan Johanides"></figure>
+<figure><img width="1024" height="1024" src="assets/images/profile.webp" alt="Ryan Johanides"><img class="ghost" src="assets/images/CyberBlueMe.webp" alt=""><img class="ghost mono" src="assets/images/CyberMe.webp" alt=""></figure>
 <div class="tag"><span>~/</span>ryan/profile</div>
+<h2 class="contact-title">Contact</h2>
+<div id="contact" class="actions"><a href="mailto:RyanJohanides@gmail.com">RyanJohanides@gmail.com</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/johanides/">LinkedIn</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/RyanEric007">GitHub</a></div>
 <div class="skills">
 <h2 id="skills">Technical skills</h2>
 <h4>systems[]</h4><p>Ubuntu, CentOS, Windows, macOS, Microsoft 365</p>
@@ -46,12 +48,9 @@
 <div>
 <div class="role">IT Support · Systems Administration · Southern California</div>
 <h1>Ryan Johanides<span>.</span></h1>
-<p class="intro">My work spans IT support, systems integration and supply chain operations. At Parcel Pending, my Excel VBA tool combined SAP and Salesforce data and cut reporting time by 40%.</p>
-<p>I’m completing a B.S. in Information Systems and seeking roles in systems administration, network engineering or cybersecurity.</p>
-<div id="contact" class="actions"><a href="mailto:RyanJohanides@gmail.com">RyanJohanides@gmail.com ↗</a><a href="https://www.linkedin.com/in/johanides/">LinkedIn ↗</a><a href="https://github.com/RyanEric007">GitHub ↗</a></div>
-<details id="terminal" open><summary>Portfolio terminal</summary>
-<div id="log" role="log" aria-live="polite">Explore my work. Type help for commands.</div>
-<form class="prompt"><label for="cmd">visitor@darkentropy:~$</label><input id="cmd" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Portfolio command" placeholder="help"><button>Run</button></form></details>
+<p class="intro">I’m an IT professional with experience in technical support, systems administration and operations analytics. I help users resolve account and device issues, maintain Linux servers and automate routine work.</p>
+<p>My background in operations shapes how I approach IT. I look for recurring problems, build tools to address them and measure the results. One reporting tool I built cut preparation time by 40%.</p>
+<p>I’m completing a B.S. in Information Systems with a focus on information security and assurance. I expect to graduate in June 2027 and am seeking roles in systems administration, network engineering or cybersecurity.</p>
 <h2 id="experience">Experience</h2>
 <article><div class="row"><h3>Datawise Networks, Inc.</h3><small>Feb 2026 - May 2026</small></div><b>Information Technology Technician · Contract</b><p>Provided service desk support across multiple client environments. Managed tickets in ConnectWise and used ScreenConnect to troubleshoot users’ devices remotely. Investigated sign-in and device management issues across JumpCloud, Microsoft 365 and Google Workspace.</p></article>
 <article><div class="row"><h3>Hoag Hospital</h3><small>Nov 2023 - Mar 2025</small></div><b>Inventory Specialist</b><p>Improved supply tracking efficiency by 25% with Power BI dashboards. Coordinated cycle counts and resolved inventory discrepancies to keep clinical teams supplied.</p></article>
@@ -59,16 +58,21 @@
 <article><div class="row"><h3>Nano Banc</h3><small>Sep 2021 - Jan 2022</small></div><b>Consultant</b><p>Built internal onboarding applications with Python and JavaScript. Integrated data pipelines into the bank’s warehouse and helped automate compliance reports.</p></article>
 <article><div class="row"><h3>Parcel Pending</h3><small>Jan 2020 - Jun 2021</small></div><b>Senior Inventory Analyst</b><p>Cut reporting time by 40% with an Excel VBA tool that combined SAP and Salesforce data. Trained analysts on ERP workflows and led process audits.</p></article>
 <h2 id="projects">Selected projects</h2>
-<h3>Server automation and cloud migration</h3><p>Automated recurring server tasks with PowerShell and migrated on-premises services to AWS EC2 and S3 to reduce hardware needs.</p>
-<h3 id="homelab">Raspberry Pi homelab</h3><p>This site runs on a Raspberry Pi. Cloudflare Tunnel routes web requests to Nginx in Docker. I manage the server over SSH through Tailscale.</p>
-<p><a href="https://github.com/RyanEric007/DarkEntropy">DarkEntropy Deployment Runbook ↗</a></p>
-<img class="diagram" src="assets/svg/homelab.svg" alt="Visitors reach Nginx on the Pi through Cloudflare Tunnel. Administration uses a separate Tailscale connection."><h3>Website deployment on AWS</h3><p>Configured Nginx on Ubuntu, connected a custom domain and enabled HTTPS with Certbot. Used a symbolic link to switch between website releases and roll back changes.</p>
-<h3 id="automation">Shell automation</h3><p>I use Bash to switch website releases and verify the HTML served by Nginx. I also maintain shell profiles for Linux, macOS and Windows. <a href="https://github.com/RyanEric007/EverydayConfigs">EverydayConfigs ↗</a></p>
-<h3 id="embedded">ESP32 sensor dashboard</h3><p>I connected a millimeter-wave presence sensor to an ESP32 over UART and built a MicroPython dashboard to display its readings. <a href="https://github.com/RyanEric007/ESP32">ESP32 repository ↗</a></p>
-<h3 id="security">Cybersecurity and digital forensics</h3><p>I practice network defense in training labs and use FTK Imager and CAINE in digital forensics coursework.</p>
+<article class="project" id="homelab"><h3>Self-hosted web infrastructure</h3><div class="stack"><span>tools:</span> [Ubuntu Server, CasaOS, Docker, Nginx]</div><p>I host DarkEntropy on a Raspberry Pi. Cloudflare Tunnel carries public traffic to Nginx, while SSH administration stays on Tailscale. A Bash script checks each release and switches the active version.</p><div class="source"><span>repo:</span> <a target="_blank" rel="noopener noreferrer" href="https://github.com/RyanEric007/DarkEntropy">DarkEntropy ↗</a></div></article>
+<article class="project" id="migration"><h3>Cloud migration</h3><div class="stack"><span>tools:</span> [PowerShell, Bash, AWS EC2, S3]</div><p>I automated recurring server tasks and migrated on-premises services to AWS to reduce reliance on physical hardware.</p></article>
+<article class="project" id="deployment"><h3>Website deployment on AWS</h3><div class="stack"><span>tools:</span> [Ubuntu, Nginx, Certbot]</div><p>I connected a custom domain, enabled HTTPS and configured a symbolic link to switch releases or roll back a deployment.</p></article>
+<article class="project" id="automation"><h3>Shell automation</h3><div class="stack"><span>tools:</span> [Bash, Zsh, PowerShell]</div><p>I maintain shell profiles and shortcuts for routine administration across Linux, macOS and Windows.</p><div class="source"><span>repo:</span> <a target="_blank" rel="noopener noreferrer" href="https://github.com/RyanEric007/EverydayConfigs">EverydayConfigs ↗</a></div></article>
+<article class="project" id="embedded"><h3>ESP32 sensor dashboard</h3><div class="stack"><span>tools:</span> [ESP32, MicroPython, UART]</div><p>I connected a millimeter-wave presence sensor to an ESP32 over UART and built a dashboard to display its readings.</p><div class="source"><span>repo:</span> <a target="_blank" rel="noopener noreferrer" href="https://github.com/RyanEric007/ESP32">ESP32 ↗</a></div></article>
+<article class="project" id="security"><h3>Cybersecurity and digital forensics</h3><div class="stack"><span>tools:</span> [Hack The Box, FTK Imager, CAINE]</div><p>I practice network defense in training labs and work with disk images in digital forensics coursework.</p></article>
 <h2 id="education">Education</h2>
 <article><div class="row"><h3>B.S. in Information Systems</h3><small>Aug 2024 - Jun 2027</small></div><b>Southern California Institute of Technology</b><p>Anaheim, CA · Expected graduation June 2027 · GPA 4.00<br>Focus on information security and assurance</p><p>I mentor peers in technical support and networking, practice cybersecurity in Hack The Box labs and compete in Kaggle data science challenges.</p></article>
 <article><div class="row"><h3>A.S. in Business Management</h3><small>Aug 2003 - Jun 2006</small></div><b>Saddleback College</b><p>Mission Viejo, CA · GPA 4.00</p></article>
 </div></main>
+<dialog id="terminal" aria-labelledby="shelltitle">
+<div class="bar"><strong id="shelltitle">~/ryan <span>•</span> portfolio shell</strong><button id="quit" aria-label="Close terminal">×</button></div>
+<div id="log" role="log" aria-live="polite" tabindex="0"></div>
+<form class="prompt"><label for="cmd">visitor@darkentropy:~$</label><input autofocus id="cmd" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Portfolio command" placeholder="help"><button>Run</button></form>
+<template id="architecture"><img class="diagram" src="assets/svg/homelab.svg" alt="Visitors reach Nginx on the Pi through Cloudflare Tunnel. Administration uses a separate Tailscale connection."></template>
+</dialog>
 <footer>Ryan Johanides · DarkEntropy.org<a href="#top">Back to top ↑</a></footer>
 </body></html>
