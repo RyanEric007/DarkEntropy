@@ -1,16 +1,30 @@
-# DarkEntropy.org · Operations runbook
+# DarkEntropy.org
 
-[Live portfolio](https://darkentropy.org/) · [Release procedure](#release-a-version) · [Troubleshooting](#troubleshooting) · [Configuration examples](examples/)
+[Live portfolio](https://darkentropy.org/) · [Local demo](examples/) · [Release procedure](#release-a-version) · [Recovery](operations.md#recover-a-broken-release) · [Troubleshooting](#troubleshooting)
 
-I run my portfolio on a Raspberry Pi with Ubuntu Server and CasaOS. Nginx serves static files from a read-only Docker mount. I can change releases by switching a symbolic link, so routine content updates leave the container running.
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-8c1844?style=flat-square) ![Ubuntu Server](https://img.shields.io/badge/Ubuntu_Server-993809?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-1264a3?style=flat-square) ![Nginx](https://img.shields.io/badge/Nginx-12654b?style=flat-square) ![Cloudflare Tunnel](https://img.shields.io/badge/Cloudflare_Tunnel-784301?style=flat-square)
+
+[![Ryan Johanides — DarkEntropy portfolio](assets/images/og-image.webp)](https://darkentropy.org/)
+
+I host my portfolio on a Raspberry Pi running Ubuntu Server and CasaOS. This repository contains the static website and the runbook I use to deploy, verify and roll back releases.
+
+## Explore the site
+
+- **[Portfolio terminal](js/terminal.js)** — Type `help` on the [live page](https://darkentropy.org/#terminal) to explore the projects. Commands run entirely in the browser.
+- **[Motion controls](js/preferences.js)** — The network animation and portrait scan respect reduced-motion preferences.
+- **[Site source](index.html)** — HTML, [CSS](css/), [JavaScript](js/) and [assets](assets/) are ready to serve without a build step.
+
+To preview the site from the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). The [Docker example](examples/) demonstrates deployment separately with two small test pages.
 
 ## Request path
+
+Nginx mounts the web tree read-only. Switching the active symbolic link changes the release without restarting the container.
 
 ```mermaid
 flowchart TD
     A[Visitor] -->|HTTPS| B[Cloudflare]
-    B -->|www redirect| C[Canonical URL]
-    B -->|Root hostname| D[Cloudflare Tunnel]
+    B -->|www only| C[301 redirect to root domain]
+    B -->|Root domain| D[Cloudflare Tunnel]
     D -->|Loopback HTTP| E[Nginx in Docker]
     E --> F[current symlink]
     F --> G[Active release]
