@@ -15,18 +15,18 @@ Keep the previous configuration outside the web root. If validation fails, resto
 
 ## Backups and recovery
 
-The v8 deployment creates a local archive of Compose, Nginx and the web tree. Store the deployment history and previous-version marker separately if they are needed after a rebuild. Archives may contain sensitive information. Keep them outside the web root and this repository.
+The deployment wrapper creates a local archive of Compose, Nginx and the web tree. Store the deployment history and previous-version marker separately if they are needed after a rebuild. Archives may contain sensitive information. Keep them outside the web root and this repository.
 
 For off-device backups, verify the expected NAS filesystem is mounted before writing. Check archive integrity, set retention and periodically restore into an isolated directory. Test the restored configuration and links on a spare loopback port before switching traffic.
 
 ## Recover a broken release
 
-Pause deployments and inspect the link and available versions. Confirm the known-good directory contains a readable index and all dependencies. From the site root on Linux, with no other deployment running, substitute the verified version below.
+Pause deployments and inspect the link and available versions. Confirm the known-good directory contains a readable index and all dependencies. From the site root on Linux, with no other deployment running, set `version` to the verified deployment folder number. For example, use `4` to restore website release `9.3` if its files are intact.
 
 ```bash
 (
   set -eu
-  version=7
+  version=4
   test -L www/current
   test -s "www/ver/$version/index.html"
   tmp=$(mktemp -d www/.restore.XXXXXX)
