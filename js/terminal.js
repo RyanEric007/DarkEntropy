@@ -86,7 +86,7 @@
       ].join('\n'),
       'education/coursework.toml': () => ['[curriculum]', '# Selected requirements, not a transcript',
         ...Array.from($('curriculum').querySelectorAll('dt'), dt =>
-          dt.textContent.toLowerCase() + ' = ' + JSON.stringify(dt.nextElementSibling.textContent.split(' · ')))].join('\n'),
+          dt.textContent.toLowerCase() + ' = ' + JSON.stringify(Array.from(dt.nextElementSibling.querySelectorAll('li'), li => li.textContent)))].join('\n'),
       'projects.toml': () => Array.from(document.querySelectorAll('article.project'), el =>
         '[projects.' + el.id + ']\nname = ' + JSON.stringify(el.querySelector('h3').textContent) +
         '\n' + el.querySelector('.stack').textContent).join('\n\n')

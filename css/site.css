@@ -412,3 +412,14 @@ progress {
     }
 
 }
+
+#curriculum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+#curriculum dt { font-weight: 600; }
+#curriculum dd { margin: .35rem 0 0; }
+#curriculum ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+#curriculum li { line-height: 1.45; margin-bottom: .3rem; }
+#curriculum li::marker { color: var(--mint); }
