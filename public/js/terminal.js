@@ -2,6 +2,9 @@
   const $ = id => document.getElementById(id);
   const shell = $('terminal'), historyPane = $('log'), cmd = $('cmd');
   const form = cmd.form;
+  const owner = document.querySelector('h1').firstChild.textContent.trim();
+  const degree = $('education').nextElementSibling;
+  const diploma = $('diploma');
   const files = ['robots.txt','llms.txt','.well-known/security.txt','sitemap.xml'];
   const repos = ['SysAdmin-Toolkit','DarkEntropy','ESP32','EverydayConfigs','USAID-EDA','Notebooks','RyanEric007'];
   const contacts = [...$('contact').querySelectorAll('a')];
@@ -125,9 +128,12 @@
         dt.textContent.toLowerCase().replace(/[^a-z]+/g, '_') + ' = ' +
         JSON.stringify(dt.nextElementSibling.textContent.split(/, (?![^()]*\))/)))].join('\n'),
       'education/scit.toml': () => [
-        '[degree]', 'program = "B.S. in Information Systems"', 'institution = "Southern California Institute of Technology"',
-        'expected = "June 2027"', 'program_units = 182', '', '[diploma]',
-        'program = "Computer Networking & Cybersecurity"', 'awarded = 2025-05-23'
+        '[degree]', 'program = ' + JSON.stringify(degree.querySelector('h3').textContent),
+        'institution = ' + JSON.stringify(degree.querySelector('b').textContent),
+        'dates = ' + JSON.stringify(degree.querySelector('small').textContent),
+        'details = ' + JSON.stringify(degree.querySelector('p').textContent), '', '[diploma]',
+        'program = ' + JSON.stringify(diploma.querySelector('h3').textContent),
+        'dates = ' + JSON.stringify(diploma.querySelector('small').textContent)
       ].join('\n'),
       'education/coursework.toml': () => ['[curriculum]', '# Selected requirements, not a transcript',
         ...Array.from($('curriculum').querySelectorAll('dt'), dt =>
@@ -142,7 +148,7 @@
       const logo=document.createElement('span');
       logo.textContent='>_  DARKENTROPY   /   ryan@darkentropy\n';
       log.append(logo,'Role      Systems administration · Cybersecurity\nHost      Raspberry Pi · Ubuntu Server\nWeb       Docker · Nginx · Cloudflare Tunnel\nShell     PowerShell · Bash\nFocus     Automation · Technical documentation');
-    } else if(key==='man ryan')log.append('RYAN(1)    Portfolio manual\n\nNAME\n  Ryan Johanides\n\nDESCRIPTION\n  '+document.querySelector('.intro').textContent+'\n\nDOCUMENTATION\n  Release procedures, troubleshooting guides and handoffs.\n\nSEE ALSO\n  projects, docs, skills, training, resume');
+    } else if(key==='man ryan')log.append('RYAN(1)    Portfolio manual\n\nNAME\n  ' + owner + '\n\nDESCRIPTION\n  '+document.querySelector('.intro').textContent+'\n\nDOCUMENTATION\n  Release procedures, troubleshooting guides and handoffs.\n\nSEE ALSO\n  projects, docs, skills, training, resume');
     else if(key==='skills'){ const list = $('skills-data').cloneNode(true); list.removeAttribute('id'); log.append(list); }
     else if(key==='training')log.append('Selected Udemy courses\n'+Array.from(document.querySelectorAll('#training + details li'),li=>li.textContent).join('\n'));
     else if(key==='experience'||key==='education'){
@@ -174,12 +180,12 @@
     } else if (key === 'group ryan' || key === 'groups ryan') {
       contacts.slice(1).forEach(a => link(a.textContent,a.href));
     } else if (['cat ~ryan/.plan','cat /home/ryan/.plan','finger ryan','finger -l ryan'].includes(key)) {
-      if (key.startsWith('finger ')) log.append('Login: ryan    Name: Ryan Johanides\nPlan:\n');
-      log.append('Ryan Johanides\n');
+      if (key.startsWith('finger ')) log.append('Login: ryan    Name: ' + owner + '\nPlan:\n');
+      log.append(owner + '\n');
       contacts.forEach(a => link(a.href.replace(/^mailto:/,''),a.href));
     } else if (['github','tree','tree github','github tree'].includes(key)) {
       log.append('Try cat GitHub/DarkEntropy for the case study.\n');
-      link('RyanEric007/',github);
+      link(github.split('/').pop()+'/',github);
       repos.forEach((r,i) => {
         log.append(i === repos.length-1 ? '└── ' : '├── ');
         link(r+'/', github+'/'+r);
@@ -204,7 +210,7 @@
         log.append(text);
       } catch {
         if (!log.isConnected) return;
-        link('Open '+path, 'https://darkentropy.org/'+path);
+        link('Open '+path, new URL(path,location.href).href);
       }
     } else log.append('Unknown command. Open Menu for options.');
     function reveal() {

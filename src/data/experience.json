@@ -1,0 +1,32 @@
+[
+  {
+    "company": "Datawise Networks, Inc.",
+    "dates": "Mar 2026 – May 2026",
+    "role": "Information Technology Technician · Contract",
+    "summary": "Provided service desk support across multiple client environments. Managed tickets in ConnectWise and used ScreenConnect to troubleshoot users’ devices remotely. Investigated sign-in and device management issues across JumpCloud, Microsoft 365 and Google Workspace."
+  },
+  {
+    "company": "Hoag Hospital",
+    "dates": "Nov 2023 – Mar 2025",
+    "role": "Inventory Specialist",
+    "summary": "Improved supply tracking efficiency by 25% with Power BI dashboards. Coordinated cycle counts and resolved inventory discrepancies to keep clinical teams supplied."
+  },
+  {
+    "company": "Ellison Educational Supplies",
+    "dates": "Mar 2022 – Sep 2022",
+    "role": "Supply Chain Planner and Inventory Coordinator",
+    "summary": "Reduced overstock by 18% by aligning purchasing with sales forecasts. Built Excel and SQL reports to track inventory performance."
+  },
+  {
+    "company": "Nano Banc",
+    "dates": "Sep 2021 – Jan 2022",
+    "role": "Consultant",
+    "summary": "Built internal onboarding applications with Python and JavaScript. Integrated data pipelines into the bank’s warehouse and helped automate compliance reports."
+  },
+  {
+    "company": "Parcel Pending",
+    "dates": "Jan 2020 – Jun 2021",
+    "role": "Senior Inventory Analyst",
+    "summary": "Cut reporting time by 40% with an Excel VBA tool that combined SAP and Salesforce data. Trained analysts on ERP workflows and led process audits."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "homelab",
+    "title": "Self-hosted web infrastructure",
+    "tools": [
+      "Ubuntu Server",
+      "CasaOS",
+      "Docker",
+      "Nginx"
+    ],
+    "summary": "DarkEntropy runs on a Raspberry Pi. Cloudflare Tunnel routes public requests to Nginx, while SSH stays on Tailscale. My Bash script verifies each release before switching the active symbolic link.",
+    "question": "How do I release a new site without editing files that visitors are reading?",
+    "paragraphs": [
+      "I run Nginx in Docker on a Raspberry Pi. Cloudflare Tunnel carries web traffic, and Tailscale carries administrative SSH sessions. Nginx reads a versioned web tree through a single active link.",
+      "I stage the complete site in a new directory, verify its files and switch the active link. If a public check fails, I can return the link to the previous directory."
+    ],
+    "links": [
+      {
+        "label": "Read the release checklist →",
+        "url": "documentation.html"
+      }
+    ]
+  },
+  {
+    "id": "lab",
+    "title": "Security homelab",
+    "tools": [
+      "OPNsense",
+      "Cisco",
+      "Tailscale",
+      "VMware"
+    ],
+    "summary": "I use a separate lab to practice network segmentation, Linux administration and recovery with virtual machines.",
+    "question": "How can I test a network change without disrupting everyday devices?",
+    "paragraphs": [
+      "I use OPNsense, Cisco switches and virtual machines to study the difference between assigning devices to separate networks and controlling which connections can cross between them.",
+      "My test plan records the expected behavior for each connection. I check that an allowed service still works and that an isolated device cannot reach it. I keep addresses and management details private."
+    ],
+    "links": []
+  },
+  {
+    "id": "toolkit",
+    "title": "Windows administration toolkit",
+    "tools": [
+      "PowerShell",
+      "Windows"
+    ],
+    "summary": "I built scripts to audit firewall settings, check system health and back up offline virtual machines.",
+    "question": "How can another technician repeat a diagnostic check on a different machine?",
+    "paragraphs": [
+      "I organized PowerShell utilities around individual tasks, including inventory, firewall review, system health and offline VM backups. Each tool has its own usage example.",
+      "For an offline backup, the first check is whether the guest is shut down. I keep the source intact and verify the archive before relying on the copy."
+    ],
+    "links": [
+      {
+        "label": "Browse the toolkit →",
+        "url": "https://github.com/RyanEric007/SysAdmin-Toolkit"
+      }
+    ]
+  },
+  {
+    "id": "mcp",
+    "title": "PowerShell tools for Codex",
+    "tools": [
+      "Python",
+      "PowerShell",
+      "MCP"
+    ],
+    "summary": "I built a local MCP server so an AI client can check disk usage, services and memory consumption through predefined commands. A separate test requests Windows approval to verify elevation.",
+    "question": "Why could a registered server list its tools but fail to report disk usage?",
+    "paragraphs": [
+      "The Python server assumed a fixed PowerShell installation path. I changed it to resolve pwsh.exe from PATH and tested a fresh server against the existing session.",
+      "A new session returned disk usage while the old one still failed. The troubleshooting guide now separates registration, tool discovery and execution. The server exposes predefined operations, with an isolated UAC test."
+    ],
+    "links": [
+      {
+        "label": "Read the setup guide →",
+        "url": "https://github.com/RyanEric007/EverydayConfigs/tree/main/AI"
+      }
+    ]
+  }
+]

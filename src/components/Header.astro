@@ -1,0 +1,13 @@
+---
+import site from '../data/site.json';
+---
+  <header id="top">
+    <strong><button id="unlock" aria-label={">_ " + site.brand + " — Open portfolio terminal"} aria-haspopup="dialog"><span>&gt;_</span>
+        {site.brand.split('.')[0]}<span>{site.brand.slice(site.brand.split('.')[0].length)}</span></button></strong>
+    <nav aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <button hidden id="fx" type="button">Pause FX</button>
+    </nav>
+  </header>

@@ -1,0 +1,12 @@
+---
+import projects from '../data/projects.json';
+---
+<h2 id="projects">Selected Projects</h2>
+      <div class="guide"><a href="projects.html">Engineering case studies →</a> · <a
+          href="documentation.html">Documentation samples</a></div>
+      {projects.map(p => <article class="project" id={p.id}>
+  <h3>{p.title}</h3>
+  <div class="stack"><span>tools</span> = {JSON.stringify(p.tools)}</div>
+  <p>{p.summary}</p>
+  <a class="study" href={'projects.html#'+p.id}>Read case study →</a>
+</article>)}

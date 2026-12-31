@@ -1,0 +1,8 @@
+---
+import jobs from '../data/experience.json';
+---
+<h2 id="experience">Experience</h2>
+{jobs.map(job => <article>
+  <div class="row"><h3>{job.company}</h3><small>{job.dates}</small></div>
+  <b>{job.role}</b><p>{job.summary}</p>
+</article>)}

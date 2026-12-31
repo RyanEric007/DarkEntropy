@@ -1,0 +1,16 @@
+---
+import site from '../data/site.json';
+import profile from "../data/profile.json";
+---
+  <dialog id="terminal" aria-labelledby="shelltitle">
+    <div class="bar"><strong id="shelltitle">~/{profile.name.split(" ")[0].toLowerCase()} <span>•</span> portfolio shell</strong><button id="quit"
+        aria-label="Close terminal">×</button></div>
+    <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+    <div class="quick">
+      <button data-key="help">Menu</button><button data-key="skills">Skills</button><button data-key="projects">Projects</button><button data-key="resume">Resume</button>
+    </div>
+    <form class="prompt"><label for="cmd">visitor@{site.brand.split('.')[0].toLowerCase()}:~$</label><input id="cmd" maxlength="64"
+        autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Portfolio command"
+        placeholder="Enter command"><button>Run</button></form>
+
+  </dialog>

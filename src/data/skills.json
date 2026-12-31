@@ -1,0 +1,79 @@
+{
+  "Security & forensics": [
+    "Network defense",
+    "Access control",
+    "Digital forensics",
+    "Wireshark",
+    "FTK Imager",
+    "CAINE"
+  ],
+  "Networking": [
+    "Cisco",
+    "OPNsense",
+    "DNS",
+    "DHCP",
+    "VPNs",
+    "VLANs",
+    "Firewalls",
+    "Port security",
+    "Network monitoring"
+  ],
+  "Operating systems": [
+    "Windows",
+    "Windows Server",
+    "macOS",
+    "Linux",
+    "Ubuntu",
+    "Debian",
+    "RHEL",
+    "CentOS"
+  ],
+  "IT support & identity": [
+    "JumpCloud",
+    "Microsoft 365",
+    "Google Workspace",
+    "ConnectWise",
+    "ScreenConnect"
+  ],
+  "Automation": [
+    "PowerShell",
+    "Python",
+    "Bash",
+    "VBA",
+    "Git"
+  ],
+  "Cloud & hosting": [
+    "AWS (EC2, S3, IAM)",
+    "Azure VMs",
+    "Docker",
+    "Nginx",
+    "Cloudflare Tunnel"
+  ],
+  "Virtualization": [
+    "VMware",
+    "Hyper-V",
+    "VirtualBox",
+    "KVM/QEMU"
+  ],
+  "Data & reporting": [
+    "SQL Server",
+    "MySQL",
+    "NoSQL",
+    "SQL",
+    "Power BI",
+    "Excel",
+    "Tableau",
+    "Access",
+    "SAP",
+    "Salesforce"
+  ],
+  "Web development": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "Engineering": [
+    "AutoCAD",
+    "LabVIEW"
+  ]
+}

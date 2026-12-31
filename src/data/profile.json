@@ -1,0 +1,31 @@
+{
+  "name": "Ryan Johanides",
+  "location": "Laguna Niguel, CA",
+  "email": "RyanJohanides@gmail.com",
+  "github": "https://github.com/RyanEric007",
+  "linkedin": "https://www.linkedin.com/in/johanides/",
+  "headline": "Systems Administration · Cybersecurity · Automation",
+  "about": [
+    "I support Windows and Linux systems, troubleshoot network and account access issues, and automate routine work with PowerShell and Python. I’m based in Southern California and looking for roles in systems administration, network engineering or cybersecurity.",
+    "Technical documentation is one of my strengths. I write setup guides and runbooks that explain what to change, how to verify it and how to recover if something goes wrong. For this site, I documented the path from a visitor’s browser to my server, including how to switch releases and roll back a failed deployment.",
+    "I hold a diploma in Computer Networking & Cybersecurity from Southern California Institute of Technology, where I’m completing a B.S. in Information Systems. My interests include network defense, digital forensics, and ethical hacking."
+  ],
+  "training": [
+    "Master Microsoft PowerShell",
+    "Penetration Testing with PowerShell Empire",
+    "IP Addressing & Subnetting for Cisco CCNA",
+    "Microsoft Excel Data Analysis and Dashboard Reporting",
+    "PyScript - Running Python in the Browser",
+    "Flask Landing - Learn the Python Microframework"
+  ],
+  "resumeSummary": "IT professional with experience supporting multiple client environments, administering Windows and Linux systems, and automating routine tasks. Troubleshoots access and device issues, builds PowerShell tools, and writes deployment and recovery guides. Holds a diploma in Computer Networking & Cybersecurity and is completing a B.S. in Information Systems.",
+  "competencies": [
+    "Client communication – Guide users through remote troubleshooting and explain how to confirm that access has been restored.",
+    "Analytical problem-solving – Compare account settings and device behavior to narrow down the cause of sign-in failures across client environments.",
+    "Confidentiality – Handle sensitive information with discretion, drawing on experience in healthcare and banking and an understanding of HIPAA privacy requirements.",
+    "Independent learning – Test unfamiliar tools in a homelab and practice recovery procedures before applying changes to live services.",
+    "Technical writing – Write step-by-step runbooks that tell the next technician what to change, how to check the result, and when to roll back.",
+    "Mentoring & collaboration – Train analysts on reporting workflows and work with colleagues to identify manual steps that can be automated."
+  ],
+  "additionalProject": "AWS migration — Moved on-premises services to EC2 and storage to S3 to reduce reliance on local hardware."
+}

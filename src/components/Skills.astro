@@ -1,0 +1,15 @@
+---
+import skills from '../data/skills.json';
+import exams from '../data/certifications.json';
+---
+<div class="skills">
+  <h2 id="skills">Technical Skills</h2>
+  <dl class="skill-list" id="skills-data">
+    {Object.entries(skills).map(([group,items]) => <><dt>{group}</dt><dd>{items.join(', ')}</dd></>)}
+  </dl>
+  <h2>Certification Preparation</h2>
+  <p>My diploma coursework covered material for these exams.</p>
+  <dl class="skill-list" id="certifications-data">
+    {Object.entries(exams).map(([group,items]) => <><dt>{group}</dt><dd>{items.join(', ')}</dd></>)}
+  </dl>
+</div>

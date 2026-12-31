@@ -1,0 +1,73 @@
+{
+  "degrees": [
+    {
+      "title": "B.S. in Information Systems",
+      "dates": "Expected June 2027",
+      "school": "Southern California Institute of Technology",
+      "notes": [
+        "Anaheim, CA · 182-unit program",
+        "I served as a tutor at SCIT and continue to mentor peers in technical support and networking."
+      ]
+    },
+    {
+      "title": "Diploma in Computer Networking & Cybersecurity",
+      "dates": "Aug 2024 – May 2025",
+      "school": "Southern California Institute of Technology",
+      "notes": [
+        "Anaheim, CA"
+      ]
+    },
+    {
+      "title": "A.S. in Business Management",
+      "dates": "Aug 2003 – Jun 2006",
+      "school": "Saddleback College",
+      "notes": [
+        "Mission Viejo, CA"
+      ]
+    }
+  ],
+  "curriculum": {
+    "Security": [
+      "Cybersecurity Fundamentals",
+      "Cisco Security",
+      "Linux Server Security",
+      "Network Security and Defense A",
+      "Network Security and Defense B"
+    ],
+    "Forensics": [
+      "Computer Forensics",
+      "Hacking, Forensics & Countermeasures A",
+      "Hacking, Forensics & Countermeasures B"
+    ],
+    "Infrastructure": [
+      "Cisco Networking",
+      "Linux Server Administration",
+      "Mixed Environments and Cloud Implementation",
+      "Cloud Architecture and Design",
+      "Computer System Integration and Architecture"
+    ],
+    "Development": [
+      "Advanced Computer Programming",
+      "Shell and Administrative Scripting",
+      "Database Management",
+      "Front-End Web Development",
+      "Back-End Web Development"
+    ],
+    "Mathematics": [
+      "Calculus 1 A",
+      "Calculus 1 B",
+      "Calculus 2 A",
+      "Calculus 2 B",
+      "Linear Algebra",
+      "Discrete Mathematics",
+      "Probability and Statistics",
+      "Complex Variables"
+    ],
+    "Leadership": [
+      "Leadership",
+      "Engineering Economy",
+      "Ethics in Engineering",
+      "Introduction to Project Management"
+    ]
+  }
+}

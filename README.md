@@ -4,17 +4,41 @@
 
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-8c1844?style=flat-square) ![Ubuntu Server](https://img.shields.io/badge/Ubuntu_Server-993809?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-1264a3?style=flat-square) ![Nginx](https://img.shields.io/badge/Nginx-12654b?style=flat-square) ![Cloudflare Tunnel](https://img.shields.io/badge/Cloudflare_Tunnel-784301?style=flat-square)
 
-[![Ryan Johanides — DarkEntropy portfolio](assets/images/og-image.webp)](https://darkentropy.org/)
+[![Ryan Johanides — DarkEntropy portfolio](public/assets/images/og-image.webp)](https://darkentropy.org/)
 
 I host my portfolio on a Raspberry Pi running Ubuntu Server and CasaOS. This repository contains the static website and the runbook I use to deploy, verify and roll back releases.
 
 ## Explore the site
 
-- **[Portfolio terminal](js/terminal.js)** — Select the DarkEntropy logo on the [live page](https://darkentropy.org/) to open the terminal. Try `help`, `github` or `cat GitHub/DarkEntropy` for the architecture map. Use `clear` to reset the display and `quit` to close.
-- **[Motion controls](js/preferences.js)** — The network animation and portrait scan respect reduced-motion preferences.
-- **[Site source](index.html)** — HTML, [CSS](css/), [JavaScript](js/) and [assets](assets/) are ready to serve without a build step.
+- **[Portfolio terminal](public/js/terminal.js)** — Select the DarkEntropy logo on the [live page](https://darkentropy.org/) to open the terminal. Try `help`, `github` or `cat GitHub/DarkEntropy` for the architecture map. Use `clear` to reset the display and `quit` to close.
+- **[Motion controls](public/js/preferences.js)** — The network animation and portrait scan respect reduced-motion preferences.
+- **[Portfolio source](src/pages/index.astro)** uses [JSON content](src/data/), [Astro components](src/components/) and [static assets](public/). Nginx serves only the generated files.
 
-To preview the site from the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). The [Docker example](examples/) demonstrates deployment separately with two small test pages.
+## Develop locally
+
+Use Node 24 or newer and npm. From the repository root run the following commands.
+
+~~~sh
+npm ci
+npx playwright install chromium
+npm run dev
+~~~
+
+Edit the seven files in [src/data](src/data/). Start with profile.json for the introduction and links, site.json for metadata and the release number, and projects.json for case studies. Skills, certification preparation, education and work experience have separate files. Keep the degree first and diploma second. The PDF uses shorter summary and competency fields from profile.json. RESUME_PHONE in the ignored .env.local file is optional and appears in the public PDF when provided.
+
+Run `npm test` to validate JSON, build the site, render the two-page PDF and test links, viewports and terminal commands. Run `npm run preview` to review the finished dist directory. Review titles, images, school links, security contact, social metadata and external links before deploying. Never serve the project root.
+
+## Start another portfolio
+
+~~~sh
+npm run new-site -- ../another-portfolio "Alex Example"
+cd ../another-portfolio
+npm ci
+npx playwright install chromium
+npm run dev
+~~~
+
+The starter uses sample content, generic artwork and a separate folder. It excludes Git history and deployment settings. Replace the sample data, portrait, icons, metadata and security contact. Search indexing is disabled in the starter's robots.txt. Enable it when ready.
 
 ## Request path
 
@@ -46,33 +70,25 @@ The examples use a disposable directory and example port. They omit production i
 
 ## Release a version
 
-Deployment folders use sequential integers. Website release `9.3` was deployed in folder `4`, so `www/current` points to `ver/4`. The next deployment in this example uses `5`. Pass the folder number to `toggle.sh`. Keep existing folders in place so the active link and rollback record stay valid.
+Use an existing Linux release root with a current symlink to a numbered ver directory. Configure DEPLOY_HOST (SSH alias), DEPLOY_ROOT (absolute www directory) and ORIGIN_URL (loopback HTTP URL without a trailing slash) in .env.local. SSH, Bash, flock, curl, cmp and sha256sum must be available on the host.
 
-1. Choose the next unused number and create its directory under `www/ver/` (for example, `www/ver/5/`). Keep the previous release intact. Put only public web files in the new directory.
-2. Copy HTML, stylesheets, scripts, images, icons and metadata together. Include hidden public files such as `.well-known/security.txt`. Update cache keys for changed assets.
-3. Verify the release checksum manifest against the staged files. Back up the current site and Nginx configuration before switching.
-4. From the deployed site's `www/ver/` directory, check the active version and available folders. Run the last command only after staging and verifying folder `5`. Substitute your actual folder number for later deployments.
+Set release in src/data/site.json to the next unused integer. For example, to publish release 11 run one of the following from the checkout.
 
-   ```bash
-   bash toggle.sh status
-   bash toggle.sh list
-   bash toggle.sh 5
-   ```
+~~~sh
+npm run release -- deploy 11
+# Windows alternative
+./scripts/deploy.ps1 -Version 11
+# Bash alternative
+bash scripts/deploy.sh 11
+~~~
 
-5. Confirm Nginx returns HTTP 200 and the response body matches the selected index. Compare each local asset against its release copy too. The manager checks the index. The deployment wrapper checks the other files.
-6. Run [the public checks](examples/check.sh) from outside the host. Test the portrait, terminal's help command, reduced motion and mobile navigation. Cloudflare can rewrite email links, so compare exact bytes at the origin only.
+The command builds locally and uploads only dist, including hidden public files. It verifies file hashes, changes the link atomically and checks the origin and public release marker. On a failed check it attempts to restore the previous link. Inspect current after connectivity failures. Never reuse a partial directory without inspecting it.
+
+For a separate staging step run npm test, then npm run release -- stage 11. After reviewing the files, run npm run release -- activate 11 from the same build. The deploy scripts do not write to the separate toggle.sh history. Keep a record of the previous version.
 
 ### Roll back
 
-If the new page fails its local health check, the manager attempts to restore the previous link. For a broken asset or visual regression, check the recorded previous version before rolling back.
-
-```bash
-bash toggle.sh history
-bash toggle.sh rollback
-bash toggle.sh status
-```
-
-If the current release is too damaged to pass the manager's initial check, use the [recovery procedure](operations.md#recover-a-broken-release). Changing the release does not restore Nginx configuration or clear edge caches.
+Run `npm run release -- rollback 10` with the recorded target number. The target must contain a matching release meta tag and resume.pdf. For older releases without the marker, follow the [manual recovery procedure](operations.md#recover-a-broken-release). Verify the public site, assets and contact links.
 
 ## Troubleshooting
 

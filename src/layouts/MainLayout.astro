@@ -1,0 +1,51 @@
+---
+import site from '../data/site.json';
+import profile from '../data/profile.json';
+const { page = '', label = '' } = Astro.props;
+const home = !page;
+const title = home ? profile.name + ' | ' + site.title : label + ' | ' + profile.name;
+const canonical = site.url + '/' + page;
+const person = JSON.stringify({'@context':'https://schema.org','@type':'Person',name:profile.name,url:site.url,image:site.url+'/assets/images/profile.webp',sameAs:[profile.github, profile.linkedin]}).replaceAll('<','\\u003c');
+
+---
+<!doctype html>
+<html lang="en" class="off">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description"
+    content={site.description}>
+  <meta name="theme-color" content="#07121e">
+  <meta name="release" content={String(site.release)} />
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content={home ? "profile" : "article"}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description"
+    content={site.description}>
+  <meta property="og:image" content={site.url + "/assets/images/portfolio.png"}>
+  <meta name="twitter:card" content="summary_large_image">
+  <script is:inline type="application/ld+json" set:html={person}></script>
+  <link rel="stylesheet" href="/css/variables.css?v=9.3">
+  <link rel="stylesheet" href="/css/styles.css?v=10.11">
+  <link rel="stylesheet" href="/css/animations.css?v=10.0">
+  <link rel="stylesheet" href="/css/responsive.css?v=9.3">
+  <link rel="stylesheet" href="/css/print.css?v=9.3">
+  <script is:inline defer src="/js/preferences.js?v=10.5"></script>
+
+  {home && <script is:inline defer src="/js/terminal.js?v=11.0"></script>}
+  {home && <script is:inline defer src="/js/laser.js?v=9.4"></script>}
+  <script is:inline defer src="/js/network.js?v=9.4"></script>
+  <link rel="stylesheet" href="/css/portfolio.css?v=10.0">
+  <link rel="stylesheet" href="/css/site.css?v=10.17">
+
+  <meta property="og:image:alt" content={title}>
+  <meta name="twitter:image" content={site.url + "/assets/images/portfolio.png"}>
+</head>
+
+<body><slot /></body></html>

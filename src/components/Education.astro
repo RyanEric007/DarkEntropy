@@ -1,0 +1,23 @@
+---
+import education from '../data/education.json';
+import profile from '../data/profile.json';
+---
+<h2 id="education">Education</h2>
+{education.degrees.map((d,i) => <article id={i===1?'diploma':undefined}>
+  <div class="row"><h3>{d.title}</h3><small>{d.dates}</small></div>
+  <b>{d.school}</b>
+  {d.notes.map(note => <p>{note}</p>)}
+  {i===0 && <details>
+    <summary>Explore the BSIS curriculum</summary>
+    <p>Selected program requirements, including courses still ahead.</p>
+    <dl id="curriculum">
+      {Object.entries(education.curriculum).map(([name,items]) =>
+        <div><dt>{name}</dt><dd><ul>{items.map(course => <li>{course}</li>)}</ul></dd></div>)}
+    </dl>
+    <p class="exam-note"><a href="https://www.scitech.edu/programs/computer-networking-and-cybersecurity">SCIT curriculum coverage ↗</a></p>
+  </details>}
+</article>)}
+<h2 id="training">Professional Development</h2>
+<details><summary>Selected completed Udemy courses</summary>
+  <ul>{profile.training.map(course => <li>{course}</li>)}</ul>
+</details>

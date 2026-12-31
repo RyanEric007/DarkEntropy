@@ -1,0 +1,18 @@
+---
+import site from '../data/site.json';
+import profile from '../data/profile.json';
+import MainLayout from './MainLayout.astro';
+const {slug,label} = Astro.props;
+---
+<MainLayout page={slug+'.html'} label={label}>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <header><strong><a href="/">&gt;_ {site.brand}</a></strong>
+    <nav><a href="/projects.html">Projects</a><a href="/documentation.html">Docs</a><button hidden id="fx" type="button">Enable FX</button></nav>
+  </header>
+  <main class="page">
+    <div class="role">~/{profile.name.split(' ')[0].toLowerCase()}/{slug}</div>
+    <h1>{label}<span>.</span></h1>
+    <slot />
+  </main>
+  <footer>{profile.name}<a href="/">← Portfolio</a></footer>
+</MainLayout>
