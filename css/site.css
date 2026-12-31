@@ -427,3 +427,23 @@ progress {
 .skill-list { margin: .75rem 0 1.6rem; }
 .skill-list dt { color: var(--mint); font-weight: 600; }
 .skill-list dd { margin: .15rem 0 .85rem; line-height: 1.5; }
+
+@media screen and (max-width: 530px) {
+  #about article .row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: first baseline;
+    column-gap: 8px;
+  }
+  #about article .row h3 { font-size: 1rem; text-wrap: balance; }
+  #about article .row small {
+    font: 500 clamp(11px, 3.1vw, 13px)/1.4 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  #terminal .quick { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; gap: 4px; }
+  #terminal .quick button { padding: 4px 0; min-height: 40px; }
+}
+#terminal .motd { border: 0; text-align: left; margin: 0 0 4px; padding: 0; font-weight: bold; }
+#terminal .command-guide details { margin: 0; padding: 0; border-bottom: 1px solid #25434a; }
+#terminal .command-guide summary { padding: 10px 0; cursor: pointer; }
+.command-guide details div { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+.command-guide button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 40px; }

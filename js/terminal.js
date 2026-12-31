@@ -21,12 +21,43 @@
     cursor=Math.max(0,Math.min(recent.length,cursor+(e.key==='ArrowUp'?-1:1)));
     cmd.value=recent[cursor]??draft;
   });
+  const touch = () => matchMedia('(pointer: coarse)').matches;
   let session = 0;
+  function showHelp(log) {
+    for (const [title, names] of [
+      ['Portfolio', ['neofetch','experience','education','training','docs']],
+      ['Contact', ['whoami','group ryan','finger ryan','groups $(whoami)']],
+      ['Files & GitHub', ['github','cat GitHub/DarkEntropy','ls','ls ~ryan/','ls ~ryan/education/', ...commands.filter(name => name.startsWith('cat ') && !name.startsWith('cat github/'))]],
+      ['Session', ['history','clear','quit']]
+    ]) {
+      const group = document.createElement('details');
+      const label = document.createElement('summary');
+      label.textContent = title;
+      group.append(label);
+      const list = document.createElement('div');
+      for (const name of names) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name;
+        button.onclick = () => { cmd.value = name; form.requestSubmit(); };
+        list.append(button);
+      }
+      group.append(list);
+      group.ontoggle = () => {
+        if (!group.open) return;
+        for (const sibling of log.querySelectorAll('details')) {
+          if (sibling !== group) sibling.open = false;
+        }
+      };
+      log.append(group);
+    }
+    if (!touch()) log.append('Tab completes commands. ↑ ↓ browse history.');
+  }
   function reset() {
     session++;
     historyPane.replaceChildren();
     cmd.value = '';
-    if (shell.open) cmd.focus();
+    if (shell.open && !touch()) cmd.focus();
   }
   function openShell() {
     if (shell.open) return;
@@ -34,8 +65,8 @@
     reset();
     const banner = document.createElement('div');
     banner.className = 'motd';
-    banner.textContent = ['Welcome to DarkEntropy', 'Managed by: Ryan Johanides'].join('\n');
-    historyPane.append(banner, 'Guest session  /  Type help to explore. Type quit to close.');
+    banner.textContent = 'Ryan Johanides';
+    historyPane.append(banner, 'Choose a shortcut or type a command.');
     historyPane.scrollTop = 0;
   }
   $('unlock').onclick = openShell;
@@ -52,7 +83,7 @@
 
     const key = cmd.value.trim().toLowerCase().replace(/\s+/g,' ');
     cmd.value = '';
-    cmd.focus();
+    if (!touch()) cmd.focus();
     if (!key) return;
     recent.push(key);if(recent.length>60)recent.shift();cursor=recent.length;draft='';
     if (key === 'quit') return shell.close();
@@ -124,7 +155,8 @@
         link('Read the infrastructure case study','projects.html#homelab');
       }
     } else if (key === 'help') {
-      log.append('Tab completes a unique command. ↑ ↓ recall commands.\nneofetch · man ryan · skills · projects · education\ntraining · experience · docs · history\nls ~ryan/   Browse Ryan’s files\nls ~ryan/education/   Academic records\ncat ~ryan/skills.toml   Read a TOML file\ngroups $(whoami)   All contact links\nwhoami      Ryan’s email\ngroup ryan  LinkedIn and GitHub\ncat ~ryan/.plan   Ryan’s contact links\nfinger ryan       Ryan’s public profile\ngithub      Public repository tree\ncat GitHub/DarkEntropy   View the case study\nls          Public files\ncat FILE    Read a file, e.g. cat robots.txt\nresume      Experience, projects and education\nclear       Reset terminal\nquit        Close terminal');
+      log.classList.add('command-guide');
+      showHelp(log);
     } else if (key === 'groups $(whoami)' || key === 'whoami && groups $(whoami)') {
       contacts.forEach((item,i)=>{
         if(i)log.append(i===1?': ':' ');
