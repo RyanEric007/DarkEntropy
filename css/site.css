@@ -443,7 +443,31 @@ progress {
   #terminal .quick button { padding: 4px 0; min-height: 40px; }
 }
 #terminal .motd { border: 0; text-align: left; margin: 0 0 4px; padding: 0; font-weight: bold; }
-#terminal .command-guide details { margin: 0; padding: 0; border-bottom: 1px solid #25434a; }
-#terminal .command-guide summary { padding: 10px 0; cursor: pointer; }
-.command-guide details div { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
-.command-guide button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 40px; }
+#terminal #log details { margin: 0; padding: 0; border-bottom: 1px solid #25434a; }
+#terminal #log summary { padding: 10px 0; cursor: pointer; }
+#log details div { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+#log button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 40px; }
+
+dialog#terminal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: min(540px, 86dvh);
+  overflow: hidden;
+}
+body:has(#terminal[open]) { overflow: hidden; }
+#terminal #log { min-height: 0; max-height: none; padding: 14px; }
+#terminal #log .skill-list { white-space: normal; }
+#terminal .quick, #terminal .shell-menu { display: grid; gap: 6px; }
+#terminal .shell-menu { grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 8px; }
+#terminal .shell-menu button { text-align: left; padding: 8px; font-size: clamp(12px,3.4vw,14px); }
+#terminal .quick { grid-template-columns: repeat(4,minmax(0,1fr)); padding: 8px; border-top: 1px solid #25434a; }
+#terminal .quick button { padding: 0; min-height: 42px; }
+#terminal .quick [aria-pressed="true"] { background: var(--mint); color: #061016; }
+#terminal #quit { min-width: 42px; min-height: 40px; }
+#terminal .prompt { flex-wrap: nowrap; }
+@media (max-width: 620px) {
+  #terminal .prompt label { width: auto; font-size: 0; }
+  #terminal .prompt label::after { content: '$'; font-size: 16px; }
+  #terminal .prompt { padding: 6px 10px; }
+  #terminal .prompt button { min-height: 40px; }
+}

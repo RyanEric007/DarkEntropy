@@ -9,7 +9,17 @@
   const commands=['groups $(whoami)','neofetch','man ryan','whoami','group ryan','finger ryan','education','training','skills','projects','experience','history','resume','docs','clear','quit','help','github','cat github/darkentropy','ls','ls ~ryan/','ls ~ryan/education/','cat ~ryan/.plan','cat ~ryan/skills.toml','cat ~ryan/education/scit.toml','cat ~ryan/education/coursework.toml','cat ~ryan/projects.toml','cat ~ryan/certifications.toml',...files.map(f=>'cat '+f)];
   const recent=[];
   let cursor=0, draft='';
-  shell.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{cmd.value=b.textContent;form.requestSubmit()});
+  const shortcuts = shell.querySelectorAll('.quick button');
+  function run(name) {
+    if (touch()) cmd.blur();
+    cmd.value = name;
+    form.requestSubmit();
+  }
+  shortcuts.forEach(b => b.onclick = () => run(b.dataset.key));
+  function select(key) {
+    shortcuts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+    historyPane.scrollTop = 0;
+  }
   cmd.addEventListener('keydown',e=>{
     if(e.key==='Tab'&&!e.shiftKey&&cmd.value.trim()){
       const matches=commands.filter(c=>c.startsWith(cmd.value.toLowerCase()));
@@ -24,11 +34,20 @@
   const touch = () => matchMedia('(pointer: coarse)').matches;
   let session = 0;
   function showHelp(log) {
+    const menu = document.createElement('div');
+    menu.className = 'shell-menu';
+    for (const [title, name] of Object.entries({
+      Profile:'neofetch', Contact:'finger ryan', Experience:'experience', Education:'education',
+      Training:'training', GitHub:'github', Documentation:'docs', History:'history'
+    })) {
+      const button = document.createElement('button');
+      button.textContent = title;
+      button.onclick = () => run(name);
+      menu.append(button);
+    }
+    log.append(menu);
     for (const [title, names] of [
-      ['Portfolio', ['neofetch','experience','education','training','docs']],
-      ['Contact', ['whoami','group ryan','finger ryan','groups $(whoami)']],
-      ['Files & GitHub', ['github','cat GitHub/DarkEntropy','ls','ls ~ryan/','ls ~ryan/education/', ...commands.filter(name => name.startsWith('cat ') && !name.startsWith('cat github/'))]],
-      ['Session', ['history','clear','quit']]
+      ['All commands', commands]
     ]) {
       const group = document.createElement('details');
       const label = document.createElement('summary');
@@ -39,16 +58,10 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = name;
-        button.onclick = () => { cmd.value = name; form.requestSubmit(); };
+        button.onclick = () => run(name);
         list.append(button);
       }
       group.append(list);
-      group.ontoggle = () => {
-        if (!group.open) return;
-        for (const sibling of log.querySelectorAll('details')) {
-          if (sibling !== group) sibling.open = false;
-        }
-      };
       log.append(group);
     }
     if (!touch()) log.append('Tab completes commands. ↑ ↓ browse history.');
@@ -63,11 +76,8 @@
     if (shell.open) return;
     shell.showModal();
     reset();
-    const banner = document.createElement('div');
-    banner.className = 'motd';
-    banner.textContent = 'Ryan Johanides';
-    historyPane.append(banner, 'Choose a shortcut or type a command.');
-    historyPane.scrollTop = 0;
+    select('help');
+    showHelp(historyPane);
   }
   $('unlock').onclick = openShell;
   $('quit').onclick = () => shell.close();
@@ -87,9 +97,14 @@
     if (!key) return;
     recent.push(key);if(recent.length>60)recent.shift();cursor=recent.length;draft='';
     if (key === 'quit') return shell.close();
-    if (key === 'clear') return reset();
+    if (key === 'clear') { select(''); return reset(); }
     const id = ++session;
-    if (!historyPane.querySelector('.result')) historyPane.replaceChildren();
+    historyPane.replaceChildren();
+    select(key);
+    if (key === 'help') {
+      showHelp(historyPane);
+      return;
+    }
     const log = document.createElement('div');
     function link(text,url) {
       const a = document.createElement('a');
@@ -133,7 +148,7 @@
       logo.textContent='>_  DARKENTROPY   /   ryan@darkentropy\n';
       log.append(logo,'Role      Systems administration · Cybersecurity\nHost      Raspberry Pi · Ubuntu Server\nWeb       Docker · Nginx · Cloudflare Tunnel\nShell     PowerShell · Bash\nFocus     Automation · Technical documentation');
     } else if(key==='man ryan')log.append('RYAN(1)    Portfolio manual\n\nNAME\n  Ryan Johanides\n\nDESCRIPTION\n  '+document.querySelector('.intro').textContent+'\n\nDOCUMENTATION\n  Release procedures, troubleshooting guides and handoffs.\n\nSEE ALSO\n  projects, docs, skills, training, resume');
-    else if(key==='skills')log.append(catalog['skills.toml']());
+    else if(key==='skills'){ const list = $('skills-data').cloneNode(true); list.removeAttribute('id'); log.append(list); }
     else if(key==='training')log.append('Selected Udemy courses\n'+Array.from(document.querySelectorAll('#training + details li'),li=>li.textContent).join('\n'));
     else if(key==='experience'||key==='education'){
       for(let el=$(key).nextElementSibling;el&&el.tagName==='ARTICLE';el=el.nextElementSibling)
@@ -154,9 +169,6 @@
         log.append('Self-hosted web infrastructure\n');
         link('Read the infrastructure case study','projects.html#homelab');
       }
-    } else if (key === 'help') {
-      log.classList.add('command-guide');
-      showHelp(log);
     } else if (key === 'groups $(whoami)' || key === 'whoami && groups $(whoami)') {
       contacts.forEach((item,i)=>{
         if(i)log.append(i===1?': ':' ');
@@ -199,11 +211,12 @@
         if (!log.isConnected) return;
         link('Open '+path, 'https://darkentropy.org/'+path);
       }
-    } else log.append('Command not found. Type help for commands.');
+    } else log.append('Unknown command. Open Menu for options.');
     function reveal() {
       historyPane.scrollTop = Math.min(historyPane.scrollHeight - historyPane.clientHeight, log.offsetTop);
     }
     if (session === id) reveal();
+    if (session === id && touch() && !document.activeElement.closest('.quick')) historyPane.focus({preventScroll:true});
   };
 })();
 
