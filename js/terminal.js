@@ -46,24 +46,20 @@
       menu.append(button);
     }
     log.append(menu);
-    for (const [title, names] of [
-      ['All commands', commands]
-    ]) {
-      const group = document.createElement('details');
-      const label = document.createElement('summary');
-      label.textContent = title;
-      group.append(label);
-      const list = document.createElement('div');
-      for (const name of names) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = name;
-        button.onclick = () => run(name);
-        list.append(button);
-      }
-      group.append(list);
-      log.append(group);
+    const group = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = 'All commands';
+    group.append(label);
+    const list = document.createElement('div');
+    for (const name of commands) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.onclick = () => run(name);
+      list.append(button);
     }
+    group.append(list);
+    log.append(group);
     if (!touch()) log.append('Tab completes commands. ↑ ↓ browse history.');
   }
   function reset() {
@@ -118,7 +114,6 @@
     command.textContent = '$ ' + key + '\n';
     log.append(command);
     historyPane.append(log);
-    while (historyPane.children.length > 4) historyPane.firstElementChild.remove();
     const path = key.replace(/^cat /,'').replace(/^security\.txt$/,'.well-known/security.txt');
     const repo = repos.find(r => 'github/'+r.toLowerCase() === path.replace(/\/$/,''));
     const home = path.replace(/^\/home\/ryan\//, '~ryan/').replace(/^~ryan\//,'');
@@ -175,7 +170,7 @@
         log.append(item.cloneNode(true));
       });
     } else if (key === 'whoami') {
-      link(contacts[0].textContent,contacts[0].href);
+      link(contacts[0].href.replace(/^mailto:/,''),contacts[0].href);
     } else if (key === 'group ryan' || key === 'groups ryan') {
       contacts.slice(1).forEach(a => link(a.textContent,a.href));
     } else if (['cat ~ryan/.plan','cat /home/ryan/.plan','finger ryan','finger -l ryan'].includes(key)) {

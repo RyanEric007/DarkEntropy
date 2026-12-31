@@ -19,11 +19,22 @@ if ('IntersectionObserver' in window) {
   const noise = document.createElement('canvas');
   noise.width = noise.height = 256;
   const nc = noise.getContext('2d'), grain = nc.createImageData(256,256);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function preparePortrait() {
+    if (paused()) return;
+    for (const image of images) {
+      if (image.dataset.src && !image.hasAttribute('src')) image.src = image.dataset.src;
+    }
+  }
+  const observer = new MutationObserver(preparePortrait);
+  for (const el of [portrait, document.documentElement])
+    observer.observe(el, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', preparePortrait);
+  document.querySelector('#terminal').addEventListener('close', preparePortrait);
+  window.addEventListener('load', preparePortrait, {once:true});
   let next = 1;
   const random = Math.random;
   function paused() {
-    return document.hidden || reduced.matches || document.documentElement.classList.contains('off')
+    return document.hidden || document.documentElement.classList.contains('off')
       || portrait.classList.contains('sleep') || document.querySelector('dialog[open]');
   }
   function swap() {

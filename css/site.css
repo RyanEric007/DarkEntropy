@@ -165,38 +165,22 @@ progress {
 }
 
 #contact .answer {
-    margin: 6px 0;
-    line-height: 1.8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 4px 0;
 }
-
 #contact .answer a {
     color: var(--mint);
+    font-size: 14px;
+    min-height: 38px;
+    justify-content: flex-start;
 }
-
-
-/* ----------------------------------------------------------
-   Contact Output — Single Line
-   ---------------------------------------------------------- */
-
-@media screen {
-
-    #contact .answer {
-        display: block !important;
-        white-space: nowrap;
-        font: 12px/1.8 Consolas, "Courier New", monospace !important;
-    }
-
-    #contact .answer a:first-child,
-    #contact .answer a,
-    #contact .answer .social-pair {
-        display: inline;
-        white-space: nowrap;
-        font: inherit !important;
-        margin: 0;
-    }
-
+#contact .answer a:first-child { flex-basis: 100%; }
+@media (max-width: 760px) {
+    #contact .answer, #contact .answer a { justify-content: center; }
 }
-
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 
 /* ----------------------------------------------------------
    Desktop Layout
@@ -330,19 +314,6 @@ progress {
 
     .page nav {
         gap: 10px;
-    }
-
-}
-
-
-/* ----------------------------------------------------------
-   Extra Small Mobile Devices
-   ---------------------------------------------------------- */
-
-@media screen and (max-width: 360px) {
-
-    #contact .answer {
-        font-size: 11px !important;
     }
 
 }
