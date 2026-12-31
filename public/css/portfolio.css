@@ -10,7 +10,7 @@ main#about { row-gap: 0; }
   #experience { margin: 32px 0 18px; padding-top: 20px; }
 }
 @media screen and (max-width: 760px) {
-  #about .photo, #about .details { display: contents; }
+  #about .sidebar, #about .photo, #about .details { display: contents; }
   #about .summary { margin-bottom: 12px; }
   #about .skills { order: 3; }
   #about #experience { margin-top: 0; }
@@ -46,11 +46,6 @@ details img.map { position:static; display:block; width:100%; height:auto; margi
 .config strong {color:var(--mint)}
 .exam-note a {font:13px/1.5 ui-monospace,monospace;color:var(--blue)}
 @media screen and (min-width:761px) {
- #about {grid-template-rows:auto 1fr}
- #about .photo {grid-row:1;grid-column:1}
- #about .summary {grid-row:1;grid-column:2}
- #about .details {grid-row:2;grid-column:1}
- #about .resume {grid-row:2;grid-column:2}
  #skills {margin-top:32px}
 }
 @media screen and (max-width:760px) {

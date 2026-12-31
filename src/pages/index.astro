@@ -15,35 +15,39 @@ import Footer from '../components/Footer.astro';
   <canvas id="net" aria-hidden="true"></canvas>
   <Header />
   <main id="about">
-    <aside class="photo" aria-label="Contact and résumé">
-      <div class="portrait">
-        <figure><img fetchpriority="high" width="1024" height="1024" src="assets/images/profile.webp" alt={profile.name}><img class="ghost"
-            fetchpriority="low" data-src="assets/images/CyberBlueMe.webp?v=9.5" alt=""><img class="ghost mono"
-            fetchpriority="low" data-src="assets/images/CyberMe.webp?v=9.5" alt=""></figure>
-      </div>
-      <div id="contact" aria-label={"Contact "+profile.name} role="group">
-        <div class="command"><span class="visitor">visitor@{site.brand.split(".")[0].toLowerCase()}</span><span class="cwd">:~$</span>
-          <code>groups $(whoami)</code>
+    <div class="sidebar">
+      <aside class="photo" aria-label="Contact and résumé">
+        <div class="portrait">
+          <figure><img fetchpriority="high" width="1024" height="1024" src="assets/images/profile.webp" alt={profile.name}><img class="ghost"
+              fetchpriority="low" data-src="assets/images/CyberBlueMe.webp?v=9.5" alt=""><img class="ghost mono"
+              fetchpriority="low" data-src="assets/images/CyberMe.webp?v=9.5" alt=""></figure>
         </div>
-        <div class="answer">
-          <a
-            href={"mailto:"+profile.email}>{profile.email}</a>
-          <a href={profile.linkedin}
-            target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={profile.github}
-            target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div id="contact" aria-label={"Contact "+profile.name} role="group">
+          <div class="command"><span class="visitor">visitor@{site.brand.split(".")[0].toLowerCase()}</span><span class="cwd">:~$</span>
+            <code>groups $(whoami)</code>
+          </div>
+          <div class="answer">
+            <a
+              href={"mailto:"+profile.email}>{profile.email}</a>
+            <a href={profile.linkedin}
+              target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={profile.github}
+              target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
-      </div>
-      <a class="download" href="resume.pdf" download={profile.name.replaceAll(' ','-')+'-Resume.pdf'}>↓ Download résumé
-        <small>PDF</small></a>
-    </aside>
-    <div class="summary">
-      <div class="role">{profile.headline}</div>
-      <h1>{profile.name}<span>.</span></h1>
-      {profile.about.map((text,i) => <p class={i===0?'intro':undefined}>{text}</p>)}
+        <a class="download" href="resume.pdf" download={profile.name.replaceAll(' ','-')+'-Resume.pdf'}>↓ Download résumé
+          <small>PDF</small></a>
+      </aside>
+      <aside class="details" aria-label="Skills and exam preparation"><Skills /></aside>
     </div>
-    <aside class="details" aria-label="Skills and exam preparation"><Skills /></aside>
-    <div class="resume"><Experience /><Projects /><Education /></div>
+    <div class="resume">
+      <div class="summary">
+        <div class="role">{profile.headline}</div>
+        <h1>{profile.name}<span>.</span></h1>
+        {profile.about.map((text,i) => <p class={i===0?'intro':undefined}>{text}</p>)}
+      </div>
+      <Experience /><Projects /><Education />
+    </div>
   </main>
   <Terminal />
   <Footer />
