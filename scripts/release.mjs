@@ -8,8 +8,8 @@ process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 if(existsSync('.env.local')) process.loadEnvFile('.env.local');
 const [mode,version] = process.argv.slice(2);
 const {DEPLOY_HOST:host,DEPLOY_ROOT:root,ORIGIN_URL:origin} = process.env;
-if(!['stage','activate','rollback','deploy'].includes(mode) || !/^[1-9][0-9]*$/.test(version||''))
-  throw Error('Usage: node scripts/release.mjs deploy|stage|activate|rollback NUMBER');
+if(!['stage','verify','activate','rollback','deploy'].includes(mode) || !/^[1-9][0-9]*$/.test(version||''))
+  throw Error('Usage: node scripts/release.mjs deploy|stage|verify|activate|rollback NUMBER');
 if(!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(host||'') || !/^\/(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+$/.test(root||'') ||
    !/^http:\/\/127\.0\.0\.1:[0-9]+$/.test(origin||'')) throw Error('Check the SSH alias, absolute release root and loopback origin in .env.local');
 const ssh = input => execFileSync('ssh',['-o','BatchMode=yes',host,'bash','-se'],{input:'set -euo pipefail\ncd '+root+'\n'+input,encoding:'utf8'}).trim();
@@ -29,16 +29,34 @@ if(mode==='deploy'){
   if (!process.env.npm_execpath) throw Error('Use npm run release -- deploy NUMBER');
   execFileSync(process.execPath,[process.env.npm_execpath,'run','build'],{stdio:'inherit'});
 }
+function verifyStage(manifest) {
+  ssh([
+    'test ! -L '+next,
+    'cd '+next,
+    'test -z "$(find . -type l -print -quit)"',
+    'test "$(find . -type f | wc -l)" -eq '+manifest.split('\n').length,
+    "sha256sum --quiet -c - <<'HASHES'",
+    manifest,
+    'HASHES',
+    // SCP can preserve owner-only Windows ACLs as mode 0700 on Linux.
+    'find . -type d -exec chmod 755 {} +',
+    'find . -type f -exec chmod 644 {} +'
+  ].join('\n'));
+}
 if(mode==='deploy'||mode==='stage'){
   const manifest=checksumManifest();
   ssh('test ! -e '+next+' && test ! -L '+next+' || exit 1\nmkdir '+next);
   execFileSync('scp',['-qr','dist/.',host+':'+root+'/'+next+'/'],{stdio:'inherit'});
-  ssh('cd '+next+'\nsha256sum --quiet -c - <<\'HASHES\'\n'+manifest+'\nHASHES\n');
+  verifyStage(manifest);
   console.log('Verified staged files for '+next);
   if(mode==='stage')process.exit(0);
 }
-if(mode==='activate'){
-  ssh('cd '+next+'\nsha256sum --quiet -c - <<\'HASHES\'\n'+checksumManifest()+'\nHASHES\n');
+if(mode==='activate'||mode==='verify'){
+  verifyStage(checksumManifest());
+  if(mode==='verify') {
+    console.log('Verified hashes and web permissions for '+next);
+    process.exit(0);
+  }
 }
 function switchRelease(from,to){
   return ssh([
