@@ -1,0 +1,60 @@
+
+main#about { row-gap: 0; }
+#about > * { min-width: 0; }
+.summary p { max-width: none; line-height: 1.62; margin: 1em 0 0; }
+.summary .intro { font-size: inherit; }
+@media screen and (min-width: 761px) {
+  #about { grid-template-columns: 26% minmax(0, 1fr); }
+  .summary p { text-align: justify; hyphens: auto; }
+  .details, .resume { align-self: start; display: flow-root; }
+  #experience { margin: 32px 0 18px; padding-top: 20px; }
+}
+@media screen and (max-width: 760px) {
+  #about .photo, #about .details { display: contents; }
+  #about .summary { margin-bottom: 12px; }
+  #about .skills { order: 3; }
+  #about #experience { margin-top: 0; }
+}
+.config {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 ui-monospace,Consolas,monospace;color:#c0cddd;margin:0}
+.config code {font:inherit}
+.config strong,details summary {color:var(--mint)}
+.config span,.project .stack span,dt {color:#efbf90}
+.config span {color:#efbf90}
+.project h3::before {content:none}
+.project .stack {color:#c0cddd}
+.project .source a,summary {font:14px/1.7 ui-monospace,Consolas,monospace}
+summary {cursor:pointer;padding:7px 0}
+summary:hover,summary:focus-visible {text-decoration:underline}
+.map {display:block;width:100%;height:auto}
+dd {margin:3px 0 12px;color:#c0cddd}
+#about .row h3 {min-width:0;overflow-wrap:anywhere}
+@media screen and (max-width:760px){.summary{margin-top:16px}.skills{order:3}.config{font-size:14px}}
+@media print {.config,.config span,.config strong,.project .stack {color:black;font-size:9pt;line-height:1.4}.config span{margin-top:3px}details:not([open]){display:none}}
+details img.map { position:static; display:block; width:100%; height:auto; margin:12px 0; object-fit:contain; }
+
+.off #net,.off figure .ghost {display:none}
+#contact {margin:22px 0 0;font:14px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#contact .command {margin:12px 0 2px}
+#contact code {color:#eff5ff;font:inherit;white-space:nowrap}
+.visitor {color:var(--mint)}
+.cwd {color:var(--blue)}
+#contact a {font-size:13px;color:#c5d7ea}
+#contact a:hover,#contact a:focus-visible {color:var(--mint);text-decoration:underline}
+.profiles {display:flex;gap:18px}
+#contact a::after {content:none}
+.config {line-height:1.55}
+.config strong {color:var(--mint)}
+.exam-note a {font:13px/1.5 ui-monospace,monospace;color:var(--blue)}
+@media screen and (min-width:761px) {
+ #about {grid-template-rows:auto 1fr}
+ #about .photo {grid-row:1;grid-column:1}
+ #about .summary {grid-row:1;grid-column:2}
+ #about .details {grid-row:2;grid-column:1}
+ #about .resume {grid-row:2;grid-column:2}
+ #skills {margin-top:32px}
+}
+@media screen and (max-width:760px) {
+ #about .photo {display:block}
+ #contact {margin-bottom:12px}
+}
+.off figure::before {display:none} #contact a {border:0;min-height:30px} .off figure {box-shadow:none}

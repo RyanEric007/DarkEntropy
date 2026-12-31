@@ -1,0 +1,14 @@
+<!doctype html><html lang="en" class="off"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Technical documentation | Ryan Johanides</title><meta name="description" content="Technical documentation · DarkEntropy, the technical portfolio of Ryan Johanides."><meta property="og:image" content="https://darkentropy.org/assets/images/portfolio.png">
+ <link rel="icon" href="/assets/icons/favicon.svg"><link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/site.css?v=10.2"><link rel="stylesheet" href="css/animations.css?v=10.0">
+  <script defer src="js/preferences.js?v=10.0"></script><script defer src="js/network.js?v=10.0"></script></head>
+ <body><canvas id="net" aria-hidden="true"></canvas><header><strong><a href="index.html">&gt;_ DarkEntropy.org</a></strong><nav><a href="projects.html">Projects</a><a href="documentation.html">Docs</a><button hidden id="fx" type="button">Enable FX</button></nav></header>
+ <main class="page"><div class="role">~/ryan/docs</div><h1>Technical documentation<span>.</span></h1><p>I write for the person who will run a procedure under time pressure. Each step needs a clear success condition and a way back.</p>
+<h2>Release runbook · DarkEntropy</h2><p>Use this checklist for a static site release. Keep the previous directory intact until all checks pass.</p>
+<ol><li><b>Record the current release.</b> Confirm the active link and save its target in the change record. Stop if the deployment manager reports a different target.</li>
+<li><b>Stage the files.</b> Check the archive against the release manifest, including hidden files. Confirm that the new folder contains an index at its root.</li>
+<li><b>Switch and verify.</b> Use the deployment manager. Compare the origin response with the staged HTML, then check HTTPS, the portrait, the PDF and a missing URL from an external browser.</li>
+<li><b>Recover.</b> If the release fails, select the recorded previous target. Verify both the origin and public site before closing the incident.</li></ol>
+<a href="https://github.com/RyanEric007/DarkEntropy#release-a-version">Deployment commands →</a>
+<h2>Example handoff · PowerShell MCP</h2><p><b>Symptom</b> — Tool discovery succeeds, but disk usage returns WinError 2.</p><p><b>Cause</b> — The configured executable path does not exist on this machine.</p><p><b>Change</b> — Resolve the executable on PATH. Check its location before requesting elevation.</p><p><b>Acceptance test</b> — Restart the client and confirm a read-only disk query returns drive names and byte counts.</p>
+<a href="https://github.com/RyanEric007/EverydayConfigs/tree/main/AI">Setup guides and handoff templates →</a></main><footer>Ryan Johanides<a href="index.html">← Portfolio</a></footer></body></html>

@@ -3,9 +3,24 @@
   const shell = $('terminal'), historyPane = $('log'), cmd = $('cmd');
   const form = cmd.form;
   const files = ['robots.txt','llms.txt','.well-known/security.txt','sitemap.xml'];
-  const repos = ['DarkEntropy','ESP32','EverydayConfigs','USAID-EDA','Notebooks','RyanEric007'];
+  const repos = ['SysAdmin-Toolkit','DarkEntropy','ESP32','EverydayConfigs','USAID-EDA','Notebooks','RyanEric007'];
   const contacts = [...$('contact').querySelectorAll('a')];
-  const github = contacts[2].href;
+  const github = contacts[2].href.replace(/\/$/,'');
+  const commands=['groups $(whoami)','neofetch','man ryan','whoami','group ryan','finger ryan','education','training','skills','projects','experience','history','resume','docs','clear','quit','help','github','cat github/darkentropy','ls','ls ~ryan/','ls ~ryan/education/','cat ~ryan/.plan','cat ~ryan/skills.toml','cat ~ryan/education/scit.toml','cat ~ryan/education/coursework.toml','cat ~ryan/projects.toml','cat ~ryan/certifications.toml',...files.map(f=>'cat '+f)];
+  const recent=[];
+  let cursor=0, draft='';
+  shell.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{cmd.value=b.textContent;form.requestSubmit()});
+  cmd.addEventListener('keydown',e=>{
+    if(e.key==='Tab'&&!e.shiftKey&&cmd.value.trim()){
+      const matches=commands.filter(c=>c.startsWith(cmd.value.toLowerCase()));
+      if(matches.length===1&&matches[0]!==cmd.value){e.preventDefault();cmd.value=matches[0]}
+    }
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();
+    if(cursor===recent.length)draft=cmd.value;
+    cursor=Math.max(0,Math.min(recent.length,cursor+(e.key==='ArrowUp'?-1:1)));
+    cmd.value=recent[cursor]??draft;
+  });
   let session = 0;
   function reset() {
     session++;
@@ -25,7 +40,7 @@
   }
   $('unlock').onclick = openShell;
   $('quit').onclick = () => shell.close();
-  shell.onclose = reset;
+  shell.onclose = ()=>{recent.length=0;cursor=0;draft="";reset()};
   document.addEventListener('keydown', e => {
     if (e.key === '`' && !e.ctrlKey && !e.altKey && !e.metaKey && !shell.open) {
       e.preventDefault();
@@ -39,6 +54,7 @@
     cmd.value = '';
     cmd.focus();
     if (!key) return;
+    recent.push(key);if(recent.length>60)recent.shift();cursor=recent.length;draft='';
     if (key === 'quit') return shell.close();
     if (key === 'clear') return reset();
     const id = ++session;
@@ -59,29 +75,76 @@
     while (historyPane.children.length > 4) historyPane.firstElementChild.remove();
     const path = key.replace(/^cat /,'').replace(/^security\.txt$/,'.well-known/security.txt');
     const repo = repos.find(r => 'github/'+r.toLowerCase() === path.replace(/\/$/,''));
-    if (repo) {
+    const home = path.replace(/^\/home\/ryan\//, '~ryan/').replace(/^~ryan\//,'');
+    const catalog = {
+      'skills.toml': () => $('skills-data').textContent,
+      'certifications.toml': () => $('certifications-data').textContent,
+      'education/scit.toml': () => [
+        '[degree]', 'program = "B.S. in Information Systems"', 'institution = "Southern California Institute of Technology"',
+        'expected = "June 2027"', 'program_units = 182', '', '[diploma]',
+        'program = "Computer Networking & Cybersecurity"', 'awarded = 2025-05-23'
+      ].join('\n'),
+      'education/coursework.toml': () => ['[curriculum]', '# Selected requirements, not a transcript',
+        ...Array.from($('curriculum').querySelectorAll('dt'), dt =>
+          dt.textContent.toLowerCase() + ' = ' + JSON.stringify(dt.nextElementSibling.textContent.split(' · ')))].join('\n'),
+      'projects.toml': () => Array.from(document.querySelectorAll('article.project'), el =>
+        '[projects.' + el.id + ']\nname = ' + JSON.stringify(el.querySelector('h3').textContent) +
+        '\n' + el.querySelector('.stack').textContent).join('\n\n')
+    };
+    if(key==='history')log.append(recent.map((v,i)=>(i+1)+'  '+v).join('\n'));
+
+    else if(key==='neofetch'){
+      const logo=document.createElement('span');
+      logo.textContent='>_  DARKENTROPY   /   ryan@darkentropy\n';
+      log.append(logo,'Role      Systems administration · Cybersecurity\nHost      Raspberry Pi · Ubuntu Server\nWeb       Docker · Nginx · Cloudflare Tunnel\nShell     PowerShell · Bash\nFocus     Automation · Technical documentation');
+    } else if(key==='man ryan')log.append('RYAN(1)    Portfolio manual\n\nNAME\n  Ryan Johanides\n\nDESCRIPTION\n  '+document.querySelector('.intro').textContent+'\n\nDOCUMENTATION\n  Release procedures, troubleshooting guides and handoffs.\n\nSEE ALSO\n  projects, docs, skills, training, resume');
+    else if(key==='skills')log.append(catalog['skills.toml']());
+    else if(key==='training')log.append('Selected Udemy courses\n'+Array.from(document.querySelectorAll('#training + details li'),li=>li.textContent).join('\n'));
+    else if(key==='experience'||key==='education'){
+      for(let el=$(key).nextElementSibling;el&&el.tagName==='ARTICLE';el=el.nextElementSibling)
+        log.append(el.querySelector('h3').textContent+' · '+el.querySelector('small').textContent+'\n'+el.querySelector('b').textContent+'\n\n');
+    } else if(key==='projects'){
+      link('Engineering case studies','projects.html');
+      document.querySelectorAll('article.project h3').forEach(h=>log.append(h.textContent+'\n'));
+    } else if(key==='docs') link('Documentation samples','documentation.html');
+    else if(key.startsWith('cat ') && Object.hasOwn(catalog, home)) {
+      log.append(catalog[home]());
+    } else if (/^ls ~ryan\/?$/.test(key)) {
+      log.append('education/   skills.toml   certifications.toml   projects.toml');
+    } else if (/^ls ~ryan\/education\/?$/.test(key)) {
+      log.append('scit.toml   coursework.toml');
+    } else if (repo) {
       link('GitHub/'+repo+' ↗', github+'/'+repo);
       if (repo === 'DarkEntropy') {
         log.append('Self-hosted web infrastructure\n');
-        const map = $('architecture').content.querySelector('img').cloneNode();
-        map.addEventListener('load', () => { if (session === id) reveal(); });
-        log.append(map, 'Ubuntu Server · CasaOS · Docker · Nginx\nBash verifies each release and switches the active version.');
+        link('Read the infrastructure case study','projects.html#homelab');
       }
     } else if (key === 'help') {
-      log.append('whoami      Name and contact links\ngithub      Public repository tree\ncat GitHub/DarkEntropy   View the architecture map\nls          Public files\ncat FILE    Read a file, e.g. cat robots.txt\nresume      Experience, projects and education\nclear       Reset terminal\nquit        Close terminal');
+      log.append('Tab completes a unique command. ↑ ↓ recall commands.\nneofetch · man ryan · skills · projects · education\ntraining · experience · docs · history\nls ~ryan/   Browse Ryan’s files\nls ~ryan/education/   Academic records\ncat ~ryan/skills.toml   Read a TOML file\ngroups $(whoami)   All contact links\nwhoami      Ryan’s email\ngroup ryan  LinkedIn and GitHub\ncat ~ryan/.plan   Ryan’s contact links\nfinger ryan       Ryan’s public profile\ngithub      Public repository tree\ncat GitHub/DarkEntropy   View the case study\nls          Public files\ncat FILE    Read a file, e.g. cat robots.txt\nresume      Experience, projects and education\nclear       Reset terminal\nquit        Close terminal');
+    } else if (key === 'groups $(whoami)' || key === 'whoami && groups $(whoami)') {
+      contacts.forEach((item,i)=>{
+        if(i)log.append(i===1?': ':' ');
+        log.append(item.cloneNode(true));
+      });
     } else if (key === 'whoami') {
+      link(contacts[0].textContent,contacts[0].href);
+    } else if (key === 'group ryan' || key === 'groups ryan') {
+      contacts.slice(1).forEach(a => link(a.textContent,a.href));
+    } else if (['cat ~ryan/.plan','cat /home/ryan/.plan','finger ryan','finger -l ryan'].includes(key)) {
+      if (key.startsWith('finger ')) log.append('Login: ryan    Name: Ryan Johanides\nPlan:\n');
       log.append('Ryan Johanides\n');
       contacts.forEach(a => link(a.href.replace(/^mailto:/,''),a.href));
     } else if (['github','tree','tree github','github tree'].includes(key)) {
-      log.append('Try cat GitHub/DarkEntropy for the architecture map.\n');
+      log.append('Try cat GitHub/DarkEntropy for the case study.\n');
       link('RyanEric007/',github);
       repos.forEach((r,i) => {
         log.append(i === repos.length-1 ? '└── ' : '├── ');
         link(r+'/', github+'/'+r);
       });
     } else if (key === 'ls') {
-      log.append(files.join('\n')+'\n\nType a filename to read it.');
+      log.append(files.join('\n')+'\n\nType a filename to read it. Try ls ~ryan/ for profile files.');
     } else if (key === 'resume') {
+      link('Download résumé (PDF)','resume.pdf');
       for (const section of document.querySelectorAll('main>div>h2')) {
         log.append(section.textContent+'\n');
         for(let el=section.nextElementSibling;el && el.tagName!=='H2';el=el.nextElementSibling) {
@@ -107,3 +170,4 @@
     if (session === id) reveal();
   };
 })();
+

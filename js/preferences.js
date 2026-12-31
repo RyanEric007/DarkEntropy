@@ -1,17 +1,50 @@
-const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let saved=null;
-try{saved=localStorage.getItem('darkentropy-motion')}catch{}
-function apply(off){
-root.classList.toggle('off',off);
-const btn=document.getElementById('fx');
-if(btn){btn.hidden=false;btn.textContent=off?'▶ Enable FX':'Ⅱ Pause FX';btn.title=off?'Enable animation':'Pause animation'}
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+let saved = null;
+
+try {
+    saved = localStorage.getItem('darkentropy-motion-v8');
+} catch {}
+
+function apply(off) {
+    root.classList.toggle('off', off);
+
+    const btn = document.getElementById('fx');
+
+    if (btn) {
+        btn.hidden = false;
+        btn.textContent = off ? 'Enable FX' : 'Pause FX';
+        btn.setAttribute('aria-pressed', String(!off));
+        btn.title = off ? 'Enable animation' : 'Pause animation';
+    }
 }
-apply(saved===null?reduce.matches:saved==='off');
-document.addEventListener('DOMContentLoaded',()=>{
-apply(root.classList.contains('off'));
-document.getElementById('fx').onclick=()=>{
-const off=!root.classList.contains('off');apply(off);
-try{localStorage.setItem('darkentropy-motion',off?'off':'on')}catch{}
-};
-reduce.addEventListener('change',e=>apply(e.matches));
+
+// Enable FX by default on desktop and mobile
+apply(reduce.matches || saved === 'off');
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    apply(root.classList.contains('off'));
+
+    const btn = document.getElementById('fx');
+
+    if (btn) {
+        btn.onclick = () => {
+            const off = !root.classList.contains('off');
+
+            apply(off);
+
+            saved = off ? 'off' : 'on';
+
+            try {
+                localStorage.setItem('darkentropy-motion-v8', saved);
+            } catch {}
+        };
+    }
+
+    reduce.addEventListener('change', e => {
+        apply(e.matches || saved === 'off');
+    });
+
 });
