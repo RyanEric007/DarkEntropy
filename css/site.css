@@ -423,3 +423,7 @@ progress {
 #curriculum ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
 #curriculum li { line-height: 1.45; margin-bottom: .3rem; }
 #curriculum li::marker { color: var(--mint); }
+
+.skill-list { margin: .75rem 0 1.6rem; }
+.skill-list dt { color: var(--mint); font-weight: 600; }
+.skill-list dd { margin: .15rem 0 .85rem; line-height: 1.5; }

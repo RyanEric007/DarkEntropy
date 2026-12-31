@@ -77,8 +77,12 @@
     const repo = repos.find(r => 'github/'+r.toLowerCase() === path.replace(/\/$/,''));
     const home = path.replace(/^\/home\/ryan\//, '~ryan/').replace(/^~ryan\//,'');
     const catalog = {
-      'skills.toml': () => $('skills-data').textContent,
-      'certifications.toml': () => $('certifications-data').textContent,
+      'skills.toml': () => ['[skills]', ...Array.from($('skills-data').querySelectorAll('dt'), dt =>
+        dt.textContent.toLowerCase().replace(/[^a-z]+/g, '_') + ' = ' +
+        JSON.stringify(dt.nextElementSibling.textContent.split(/, (?![^()]*\))/)))].join('\n'),
+      'certifications.toml': () => ['[diploma_coursework]', ...Array.from($('certifications-data').querySelectorAll('dt'), dt =>
+        dt.textContent.toLowerCase().replace(/[^a-z]+/g, '_') + ' = ' +
+        JSON.stringify(dt.nextElementSibling.textContent.split(/, (?![^()]*\))/)))].join('\n'),
       'education/scit.toml': () => [
         '[degree]', 'program = "B.S. in Information Systems"', 'institution = "Southern California Institute of Technology"',
         'expected = "June 2027"', 'program_units = 182', '', '[diploma]',
