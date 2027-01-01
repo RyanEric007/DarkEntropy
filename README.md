@@ -72,7 +72,13 @@ The examples use a disposable directory and example port. They omit production i
 
 Use an existing Linux release root with a current symlink to a numbered ver directory. Configure DEPLOY_HOST (SSH alias), DEPLOY_ROOT (absolute www directory) and ORIGIN_URL (loopback HTTP URL without a trailing slash) in .env.local. SSH, Bash, flock, curl, cmp and sha256sum must be available on the host.
 
-Set release in src/data/site.json to the next unused integer. For example, to publish release 11 run one of the following from the checkout.
+### Release numbering
+
+The [Astro migration](https://github.com/RyanEric007/DarkEntropy/commit/dd47018296a99711c9b823ca98b42920683b9823) used the older numbering scheme. I later [renumbered release 12 as release 3](https://github.com/RyanEric007/DarkEntropy/commit/75e7f0d8318758bf075fbb67eef982b602665c35). The release marker in [site.json](src/data/site.json) identifies this checkout. Check the active symlink on the server before choosing a deployment number.
+
+### Deploy
+
+Record the current target for rollback. Set `release` in `src/data/site.json` to the next unused integer. The examples below assume 10 is active and 11 is available. Substitute your own numbers and choose one deployment command.
 
 ~~~sh
 npm run release -- deploy 11
@@ -88,7 +94,7 @@ For a separate staging step run npm test, then npm run release -- stage 11. Afte
 
 ### Roll back
 
-Run `npm run release -- rollback 10` with the recorded target number. The target must contain a matching release meta tag and resume.pdf. For older releases without the marker, follow the [manual recovery procedure](operations.md#recover-a-broken-release). Verify the public site, assets and contact links.
+If you recorded 10 as the previous release, run `npm run release -- rollback 10`. Otherwise substitute the target you recorded. The target must contain a matching release meta tag and resume.pdf. For older releases without the marker, follow the [manual recovery procedure](operations.md#recover-a-broken-release). Verify the public site, assets and contact links.
 
 ## Troubleshooting
 
