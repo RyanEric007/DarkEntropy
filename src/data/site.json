@@ -1,7 +1,7 @@
 {
   "brand": "DarkEntropy.org",
   "url": "https://darkentropy.org",
-  "release": 3,
-  "description": "Ryan Johanides is an IT professional in Southern California. Explore his work in systems administration, network security and automation.",
+  "release": 4,
+  "description": "Ryan Johanides builds tools for digital investigations, browser performance analysis and systems administration. Explore IntelTrace, WebTrace and his Raspberry Pi infrastructure.",
   "title": "Systems Administration & Cybersecurity"
 }

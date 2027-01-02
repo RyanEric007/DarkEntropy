@@ -6,7 +6,7 @@
   const degree = $('education').nextElementSibling;
   const diploma = $('diploma');
   const files = ['robots.txt','llms.txt','.well-known/security.txt','sitemap.xml'];
-  const repos = ['SysAdmin-Toolkit','DarkEntropy','ESP32','EverydayConfigs','USAID-EDA','Notebooks','RyanEric007'];
+  const repos = ['DarkEntropy','IntelTrace','WebTrace','SysAdmin-Toolkit','ESP32','EverydayConfigs','USAID-EDA','Notebooks','RyanEric007'];
   const contacts = [...$('contact').querySelectorAll('a')];
   const github = contacts[2].href.replace(/\/$/,'');
   const commands=['groups $(whoami)','neofetch','man ryan','whoami','group ryan','finger ryan','education','training','skills','projects','experience','history','resume','docs','clear','quit','help','github','cat github/darkentropy','ls','ls ~ryan/','ls ~ryan/education/','cat ~ryan/.plan','cat ~ryan/skills.toml','cat ~ryan/education/scit.toml','cat ~ryan/education/coursework.toml','cat ~ryan/projects.toml','cat ~ryan/certifications.toml',...files.map(f=>'cat '+f)];

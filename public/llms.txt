@@ -4,7 +4,7 @@
 
 ## Portfolio
 - [Experience](https://darkentropy.org/#experience) — IT support, operations and data integration.
-- [Projects](https://darkentropy.org/#projects) — Raspberry Pi hosting, security homelab, Windows automation and MCP.
+- [Projects](https://darkentropy.org/#projects) — IntelTrace investigations, WebTrace performance analysis, Raspberry Pi hosting and Windows automation.
 - [Education](https://darkentropy.org/#education) — B.S. in Information Systems expected June 2027, Computer Networking & Cybersecurity diploma awarded May 2025 and A.S. in Business Management.
 
 - [Deployment runbook](https://github.com/RyanEric007/DarkEntropy) — Hosting, release checks and recovery.

@@ -22,6 +22,49 @@
     ]
   },
   {
+    "id": "inteltrace",
+    "title": "IntelTrace · Investigation workspace",
+    "tools": [
+      "Python",
+      "SQLite",
+      "DuckDB",
+      "OCR"
+    ],
+    "summary": "I built IntelTrace to keep evidence, notes and timelines together. Each original has a SHA-256 hash, and I can query the investigation in my browser.",
+    "question": "How can a second reviewer check the evidence behind a finding?",
+    "paragraphs": [
+      "I keep original files in SQLite alongside their hashes and store extracted text separately. A reviewer can compare an OCR result with the source, check its hash and follow the timeline on a map.",
+      "I use DuckDB to find duplicate files and gaps in the records. The handoff pairs a Markdown report with a portable database so the next reviewer can check the underlying evidence."
+    ],
+    "links": [
+      {
+        "label": "Explore IntelTrace on GitHub",
+        "url": "https://github.com/RyanEric007/IntelTrace"
+      }
+    ]
+  },
+  {
+    "id": "webtrace",
+    "title": "WebTrace · Browser performance analysis",
+    "tools": [
+      "Node.js",
+      "Playwright",
+      "DuckDB"
+    ],
+    "summary": "I compared two page loads to measure the cost of my animated portrait. In a controlled replay, one extra request added 1,927,312 decoded bytes.",
+    "question": "Which request made this page heavier?",
+    "paragraphs": [
+      "I built WebTrace to compare two browser visits. Playwright captures requests and screenshots, and DuckDB lets me group the changes by resource type and URL.",
+      "For DarkEntropy, I traced the increase to a single image request. Decoded size measures the content the browser processed. Transfer size and load time depend on compression, caching and the network."
+    ],
+    "links": [
+      {
+        "label": "Explore WebTrace on GitHub",
+        "url": "https://github.com/RyanEric007/WebTrace"
+      }
+    ]
+  },
+  {
     "id": "lab",
     "title": "Security homelab",
     "tools": [
